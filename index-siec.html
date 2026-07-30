@@ -1,0 +1,1135 @@
+<!DOCTYPE html>
+<!--
+  MIEJSCA DO UZUPEŁNIENIA PRZED PUBLIKACJĄ (szukaj w kodzie frazy "UZUPEŁNIJ"):
+  - Nazwa firmy / marki (nagłówek, stopka)
+  - Dane kontaktowe: telefon, e-mail, NIP, adres
+  - Liczba lat doświadczenia i opis w sekcji "O mnie" (czwarty punkt w cert-list to miejsce na dodatkowy argument, np. referencje)
+  - Formularz kontaktowy nie ma podpiętego backendu (statyczny HTML nigdzie
+    nie wysyła danych sam z siebie). Najprostsze opcje:
+      a) usługa typu Formspree / Getform - wklej swój endpoint w atrybut action formularza,
+      b) własny skrypt PHP/serwerowy, jeśli serwer na to pozwala,
+      c) tymczasowo: zamiana action na "mailto:twoj@email.pl" (mniej wygodne dla klienta).
+-->
+<html lang="pl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Amira — Wsparcie IT, cyberbezpieczeństwo, konsulting</title>
+<meta name="description" content="Stała opieka informatyczna, audyty bezpieczeństwa i konsulting IT dla firm. Jeden opiekun, jasne SLA, przejrzyste zasady współpracy.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@500;600&family=Inter:ital,wght@0,300;0,400;0,500;0,600;0,700;1,300;1,400&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --bg:#F5F6F3;
+    --bg-alt:#ECEFEA;
+    --ink:#14181C;
+    --ink-soft:#4B5560;
+    --line:#D7DBD3;
+    --accent:#0F6B52;
+    --accent-soft:#E3ECE7;
+    --signal:#C98A2E;
+    --white:#FFFFFF;
+    --mono:'IBM Plex Mono', monospace;
+    --sans:'Inter', 'Helvetica Neue', Arial, sans-serif;
+    --radius:2px;
+  }
+
+  *{box-sizing:border-box;}
+  html{scroll-behavior:smooth;}
+  body{
+    margin:0;
+    background:var(--bg);
+    color:var(--ink);
+    font-family:var(--sans);
+    font-size:16px;
+    line-height:1.6;
+    -webkit-font-smoothing:antialiased;
+  }
+
+  .scroll-progress{
+    position:fixed;
+    top:0; left:0;
+    height:2px;
+    width:0%;
+    background:var(--accent);
+    z-index:100;
+    transition:width .1s linear;
+  }
+
+  img,svg{max-width:100%;display:block;}
+
+  a{color:inherit;}
+
+  .container{
+    max-width:1120px;
+    margin:0 auto;
+    padding:0 28px;
+  }
+
+  .eyebrow{
+    font-family:var(--mono);
+    font-size:12.5px;
+    letter-spacing:.09em;
+    text-transform:uppercase;
+    color:var(--accent);
+    display:flex;
+    align-items:center;
+    gap:8px;
+  }
+  .eyebrow::before{
+    content:"";
+    width:7px;height:7px;
+    border-radius:50%;
+    background:var(--accent);
+    display:inline-block;
+  }
+
+  h1,h2,h3{
+    font-family:var(--sans);
+    font-weight:700;
+    letter-spacing:-.01em;
+    margin:0;
+    color:var(--ink);
+  }
+
+  h2{
+    font-size:clamp(26px,3.6vw,36px);
+    margin-bottom:14px;
+  }
+
+  .section-intro{
+    max-width:640px;
+    color:var(--ink-soft);
+    font-size:16.5px;
+    margin-bottom:44px;
+  }
+
+  section{
+    padding:88px 0;
+    border-bottom:1px solid var(--line);
+  }
+  section:last-of-type{border-bottom:none;}
+  .alt{background:var(--bg-alt);}
+
+  /* ---------- HEADER ---------- */
+  header{
+    position:sticky;
+    top:0;
+    z-index:50;
+    background:rgba(245,246,243,.92);
+    backdrop-filter:saturate(140%) blur(6px);
+    border-bottom:1px solid var(--line);
+  }
+  .nav-wrap{
+    display:flex;
+    align-items:center;
+    justify-content:space-between;
+    padding:16px 28px;
+    max-width:1120px;
+    margin:0 auto;
+  }
+  .brand{
+    font-family:var(--sans);
+    font-weight:700;
+    font-size:30px;
+    letter-spacing:-.01em;
+    display:flex;
+    align-items:center;
+    gap:12px;
+    color:var(--accent);
+  }
+  .brand-mascot{
+    height:52px;
+    width:auto;
+    display:block;
+  }
+  .brand-text{
+    display:flex;
+    flex-direction:column;
+    line-height:1.15;
+    position:relative;
+  }
+  .brand-cat{
+    position:absolute;
+    right:-14px;
+    top:-18px;
+    height:59px;
+    width:auto;
+    pointer-events:none;
+    image-rendering:pixelated;
+    image-rendering:-moz-crisp-edges;
+    image-rendering:crisp-edges;
+  }
+  .brand-tagline{
+    font-family:var(--mono);
+    font-weight:500;
+    font-size:9px;
+    letter-spacing:.04em;
+    color:var(--ink-soft);
+    margin-top:1px;
+  }
+  @media (max-width:640px){
+    .brand-tagline{display:none;}
+  }
+  nav.links{
+    display:flex;
+    gap:26px;
+    font-size:14.5px;
+  }
+  nav.links a{
+    text-decoration:none;
+    color:var(--ink-soft);
+    transition:color .15s ease, text-shadow .25s ease;
+    position:relative;
+    padding-bottom:3px;
+  }
+  nav.links a::after{
+    content:"";
+    position:absolute;
+    left:0; bottom:0;
+    width:0%;
+    height:1px;
+    background:var(--accent);
+    transition:width .22s ease;
+  }
+  nav.links a:hover, nav.links a:focus-visible{
+    color:var(--ink);
+    text-shadow:0 0 10px rgba(15,107,82,.55), 0 0 22px rgba(15,107,82,.35);
+  }
+  nav.links a:hover::after, nav.links a:focus-visible::after{width:100%;}
+  .nav-cta{
+    font-family:var(--mono);
+    font-size:13px;
+    letter-spacing:.02em;
+    background:var(--ink);
+    color:var(--white);
+    padding:10px 16px;
+    border-radius:var(--radius);
+    text-decoration:none;
+    white-space:nowrap;
+  }
+  .nav-cta:hover{background:var(--accent);}
+  .menu-btn{display:none;background:none;border:1px solid var(--line);border-radius:var(--radius);padding:8px 10px;font-size:14px;font-family:var(--mono);}
+
+  /* ---------- HERO ---------- */
+  .hero{
+    padding:96px 0 80px;
+    display:grid;
+    grid-template-columns:1.15fr .85fr;
+    gap:40px;
+    align-items:center;
+    border-bottom:1px solid var(--line);
+  }
+  .hero h1{
+    font-size:clamp(34px,5vw,52px);
+    line-height:1.12;
+    margin:18px 0 20px;
+    font-style:italic;
+    font-weight:400;
+    letter-spacing:-.01em;
+  }
+  .hero h1 em{
+    font-style:italic;
+    font-weight:500;
+    color:var(--accent);
+  }
+  .hero p.lead{
+    font-size:18px;
+    color:var(--ink-soft);
+    max-width:520px;
+    margin-bottom:32px;
+  }
+  .hero-ctas{display:flex;gap:14px;flex-wrap:wrap;}
+  .btn-primary{
+    background:var(--accent);
+    color:var(--white);
+    font-family:var(--mono);
+    font-size:14px;
+    letter-spacing:.02em;
+    text-decoration:none;
+    padding:14px 22px;
+    border-radius:var(--radius);
+    display:inline-block;
+    border:1px solid var(--accent);
+    transition:opacity .15s ease, transform .18s ease, box-shadow .18s ease;
+  }
+  .btn-primary:hover{opacity:.92; transform:translateY(-2px); box-shadow:0 10px 22px -12px rgba(41,98,87,.55);}
+  .btn-secondary{
+    font-family:var(--mono);
+    font-size:14px;
+    text-decoration:none;
+    padding:14px 22px;
+    border:1px solid var(--ink);
+    border-radius:var(--radius);
+    display:inline-block;
+    color:var(--ink);
+    transition:background .18s ease, color .18s ease, transform .18s ease;
+  }
+  .btn-secondary:hover{background:var(--ink);color:var(--white); transform:translateY(-2px);}
+
+  .hero-diagram{
+    aspect-ratio:1/1;
+    max-width:380px;
+    justify-self:end;
+    display:block;
+    width:100%;
+    height:auto;
+  }
+  .node{fill:var(--accent);}
+  .node-dim{
+    fill:var(--ink-soft); opacity:0;
+    animation:node-in 3.2s ease-in-out infinite alternate;
+  }
+  .edge{
+    stroke:var(--ink-soft); stroke-opacity:.25; stroke-width:1;
+    stroke-dasharray:200;
+    stroke-dashoffset:200;
+    animation:draw-line 3.2s ease-in-out infinite alternate;
+  }
+  .edge:nth-of-type(1){animation-delay:0s;}
+  .edge:nth-of-type(2){animation-delay:.25s;}
+  .edge:nth-of-type(3){animation-delay:.5s;}
+  .edge:nth-of-type(4){animation-delay:.75s;}
+  .edge:nth-of-type(5){animation-delay:1s;}
+  .edge:nth-of-type(6){animation-delay:1.25s;}
+  .node-dim:nth-of-type(1){animation-delay:.3s;}
+  .node-dim:nth-of-type(2){animation-delay:.55s;}
+  .node-dim:nth-of-type(3){animation-delay:.8s;}
+  .node-dim:nth-of-type(4){animation-delay:1.05s;}
+  .node-dim:nth-of-type(5){animation-delay:1.3s;}
+  @keyframes draw-line{
+    0%{stroke-dashoffset:200;}
+    45%,100%{stroke-dashoffset:0;}
+  }
+  @keyframes node-in{
+    0%{opacity:0;}
+    45%,100%{opacity:.35;}
+  }
+  .pulse{
+    animation:pulse 2.4s ease-in-out infinite;
+    transform-origin:center;
+  }
+  @keyframes pulse{
+    0%,100%{opacity:1; transform:scale(1);}
+    50%{opacity:.45; transform:scale(1.6);}
+  }
+  @media (prefers-reduced-motion: reduce){
+    .pulse{animation:none;}
+    .edge{animation:none; stroke-dashoffset:0;}
+    .node-dim{animation:none; opacity:.35;}
+    .status-chip::before{animation:none;}
+    html{scroll-behavior:auto;}
+  }
+
+  .status-row{
+    display:flex;
+    gap:22px;
+    margin-top:36px;
+    flex-wrap:wrap;
+  }
+  .status-chip{
+    font-family:var(--mono);
+    font-size:12.5px;
+    color:var(--ink-soft);
+    display:flex;
+    align-items:center;
+    gap:7px;
+  }
+  .status-chip::before{
+    content:"";
+    width:6px;height:6px;
+    border-radius:50%;
+    background:var(--accent);
+    animation:pulse 2.4s ease-in-out infinite;
+  }
+  .status-chip:nth-child(2)::before{animation-delay:.6s;}
+  .status-chip:nth-child(3)::before{animation-delay:1.2s;}
+
+  /* ---------- SERVICES ---------- */
+  .services-grid{
+    display:grid;
+    grid-template-columns:1.3fr 1fr 1fr;
+    gap:20px;
+  }
+  .service-card{
+    background:var(--white);
+    border:1px solid var(--line);
+    border-radius:var(--radius);
+    padding:30px 26px;
+    transition:transform .2s ease, box-shadow .2s ease, border-color .2s ease;
+  }
+  .service-card:hover{
+    transform:translateY(-4px);
+    box-shadow:0 16px 32px -20px rgba(20,24,28,.25);
+    border-color:var(--accent);
+  }
+  .service-card.primary{
+    background:var(--accent);
+    color:var(--white);
+    border-color:var(--accent);
+  }
+  .service-card.primary .service-icon{background:rgba(255,255,255,.14);}
+  .service-card.primary .service-icon svg{stroke:var(--white);}
+  .service-card.primary h3{color:var(--white);}
+  .service-card.primary p{color:rgba(255,255,255,.85);}
+  .service-card.primary .tag{color:rgba(255,255,255,.75); border-color:rgba(255,255,255,.4);}
+
+  .service-icon{
+    width:42px;height:42px;
+    background:var(--accent-soft);
+    border-radius:var(--radius);
+    display:flex;align-items:center;justify-content:center;
+    margin-bottom:20px;
+  }
+  .service-icon svg{width:22px;height:22px;stroke:var(--accent);fill:none;stroke-width:1.6;}
+
+  .service-card h3{font-size:19px;margin-bottom:10px;}
+  .service-card p{color:var(--ink-soft); font-size:15px; margin:0 0 16px;}
+  .tag{
+    font-family:var(--mono);
+    font-size:11.5px;
+    letter-spacing:.05em;
+    text-transform:uppercase;
+    color:var(--accent);
+    border:1px solid var(--line);
+    padding:4px 9px;
+    border-radius:20px;
+    display:inline-block;
+  }
+
+  /* ---------- MODELS ---------- */
+  .models-grid{
+    display:grid;
+    grid-template-columns:1.4fr 1fr;
+    gap:22px;
+    align-items:stretch;
+  }
+  .model-card{
+    background:var(--white);
+    border:1px solid var(--line);
+    padding:34px;
+    border-radius:var(--radius);
+    position:relative;
+    transition:transform .2s ease, box-shadow .2s ease;
+  }
+  .model-card:hover{
+    transform:translateY(-4px);
+    box-shadow:0 16px 32px -20px rgba(20,24,28,.22);
+  }
+  .model-card.featured{
+    border:1px solid var(--accent);
+    border-left:4px solid var(--accent);
+  }
+  .model-card .badge{
+    position:absolute;
+    top:-11px; left:30px;
+    background:var(--signal);
+    color:var(--white);
+    font-family:var(--mono);
+    font-size:11px;
+    letter-spacing:.04em;
+    text-transform:uppercase;
+    padding:4px 10px;
+    border-radius:20px;
+  }
+  .model-card h3{font-size:21px; margin-bottom:12px;}
+  .model-card ul{
+    margin:20px 0 0;
+    padding:0;
+    list-style:none;
+    display:grid;
+    gap:11px;
+  }
+  .model-card li{
+    font-size:14.5px;
+    color:var(--ink-soft);
+    padding-left:22px;
+    position:relative;
+  }
+  .model-card li::before{
+    content:"—";
+    position:absolute;
+    left:0;
+    color:var(--accent);
+    font-family:var(--mono);
+  }
+  .model-card p.desc{color:var(--ink-soft); font-size:15px;}
+
+  /* ---------- PROCESS ---------- */
+  .process-list{
+    display:grid;
+    gap:0;
+    border-top:1px solid var(--line);
+  }
+  .process-step{
+    display:grid;
+    grid-template-columns:70px 1fr;
+    gap:24px;
+    padding:26px 0;
+    border-bottom:1px solid var(--line);
+    transition:padding-left .25s ease;
+  }
+  .process-step:hover{padding-left:8px;}
+  .process-step .num{
+    font-family:var(--mono);
+    font-size:14px;
+    color:var(--accent);
+    padding-top:2px;
+    transition:transform .25s ease;
+  }
+  .process-step:hover .num{transform:scale(1.15);}
+  .process-step h3{font-size:18px; margin-bottom:6px;}
+  .process-step p{margin:0; color:var(--ink-soft); font-size:15px; max-width:620px;}
+  .process-step .free-tag{
+    font-family:var(--mono);
+    font-size:11.5px;
+    color:var(--signal);
+    margin-left:10px;
+  }
+
+  /* ---------- ABOUT ---------- */
+  .about-grid{
+    display:grid;
+    grid-template-columns:.9fr 1.5fr;
+    gap:48px;
+    align-items:center;
+  }
+  .about-photo{
+    aspect-ratio:4/5;
+    max-width:200px;
+    margin:0 auto;
+    background:var(--bg-alt);
+    border:1px solid var(--line);
+    border-radius:var(--radius);
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    font-family:var(--mono);
+    font-size:12.5px;
+    color:var(--ink-soft);
+    text-align:center;
+    overflow:hidden;
+  }
+  .about-photo img, .about-photo svg{
+    width:100%;
+    height:100%;
+    object-fit:cover;
+    display:block;
+  }
+  .about-bio p{color:var(--ink-soft); font-size:16px; margin:0 0 18px;}
+  .about-bio strong{color:var(--ink);}
+  .cert-list{
+    display:grid;
+    grid-template-columns:repeat(2,1fr);
+    gap:12px;
+    margin-top:26px;
+  }
+  .cert{
+    border:1px solid var(--line);
+    background:var(--white);
+    border-radius:var(--radius);
+    padding:14px 16px;
+    font-family:var(--mono);
+    font-size:13px;
+    color:var(--ink-soft);
+    transition:border-color .2s ease, transform .2s ease;
+  }
+  .cert:hover{border-color:var(--accent); transform:translateY(-2px);}
+  .cert strong{display:block; color:var(--ink); font-size:14px; margin-bottom:2px; font-family:var(--sans);}
+
+  /* ---------- FAQ ---------- */
+  .faq-list{border-top:1px solid var(--line);}
+  details{
+    border-bottom:1px solid var(--line);
+    padding:20px 0;
+  }
+  details summary{
+    cursor:pointer;
+    font-weight:600;
+    font-size:16.5px;
+    list-style:none;
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    gap:16px;
+    transition:color .15s ease;
+  }
+  details summary:hover{color:var(--accent);}
+  details summary::-webkit-details-marker{display:none;}
+  details summary::after{
+    content:"+";
+    font-family:var(--mono);
+    color:var(--accent);
+    font-size:20px;
+    flex-shrink:0;
+    display:inline-block;
+    transition:transform .25s ease;
+  }
+  details[open] summary::after{content:"+"; transform:rotate(45deg);}
+  details p{
+    color:var(--ink-soft);
+    font-size:15px;
+    margin:14px 0 0;
+    max-width:680px;
+  }
+
+  /* ---------- CONTACT ---------- */
+  .contact-grid{
+    display:grid;
+    grid-template-columns:.9fr 1.1fr;
+    gap:48px;
+  }
+  .contact-info dl{
+    margin:26px 0 0;
+    display:grid;
+    gap:16px;
+  }
+  .contact-info dt{
+    font-family:var(--mono);
+    font-size:11.5px;
+    letter-spacing:.05em;
+    text-transform:uppercase;
+    color:var(--ink-soft);
+    margin-bottom:3px;
+  }
+  .contact-info dd{margin:0; font-size:15.5px;}
+
+  form{
+    background:var(--white);
+    border:1px solid var(--line);
+    border-radius:var(--radius);
+    padding:30px;
+    display:grid;
+    gap:16px;
+  }
+  .form-row{display:grid; grid-template-columns:1fr 1fr; gap:16px;}
+  label{
+    font-family:var(--mono);
+    font-size:12px;
+    letter-spacing:.03em;
+    text-transform:uppercase;
+    color:var(--ink-soft);
+    margin-bottom:6px;
+    display:block;
+  }
+  input, textarea{
+    width:100%;
+    font-family:var(--sans);
+    font-size:15px;
+    padding:11px 12px;
+    border:1px solid var(--line);
+    border-radius:var(--radius);
+    background:var(--bg);
+    color:var(--ink);
+  }
+  input:focus, textarea:focus, a:focus-visible, button:focus-visible{
+    outline:2px solid var(--accent);
+    outline-offset:2px;
+  }
+  textarea{resize:vertical; min-height:110px;}
+  button.submit{
+    background:var(--ink);
+    color:var(--white);
+    border:none;
+    font-family:var(--mono);
+    font-size:14px;
+    padding:14px;
+    border-radius:var(--radius);
+    cursor:pointer;
+  }
+  button.submit:hover{background:var(--accent);}
+  .form-note{font-size:12.5px; color:var(--ink-soft); margin-top:-4px;}
+
+  footer{
+    padding:34px 0;
+    text-align:center;
+    font-family:var(--mono);
+    font-size:12.5px;
+    color:var(--ink-soft);
+  }
+
+  .reveal{
+    opacity:0;
+    transform:translateY(14px);
+    transition:opacity .5s ease, transform .5s ease;
+  }
+  .reveal.is-visible{opacity:1; transform:none;}
+
+  /* ---------- RESPONSIVE ---------- */
+  @media (max-width:860px){
+    nav.links{display:none;}
+    .menu-btn{display:block;}
+    .hero{grid-template-columns:1fr; padding-top:56px;}
+    .hero-diagram{justify-self:start; max-width:260px; margin-top:20px;}
+    .services-grid{grid-template-columns:1fr;}
+    .models-grid{grid-template-columns:1fr;}
+    .about-grid{grid-template-columns:1fr;}
+    .about-photo{max-width:147px;}
+    .contact-grid{grid-template-columns:1fr;}
+    .form-row{grid-template-columns:1fr;}
+    section{padding:60px 0;}
+  }
+</style>
+</head>
+<body>
+
+<audio id="start-sound" src="start.mp3" preload="auto"></audio>
+
+<div class="scroll-progress" id="scrollProgress"></div>
+
+<header>
+  <div class="nav-wrap">
+    <div class="brand"><img src="amira.png" alt="Amira — logo" class="brand-mascot"><span class="brand-text">amira<span class="brand-tagline">think about IT</span><img src="kotek.gif" alt="" class="brand-cat"></span></div>
+    <nav class="links">
+      <a href="#uslugi">Usługi</a>
+      <a href="#modele">Modele współpracy</a>
+      <a href="#proces">Proces</a>
+      <a href="#o-mnie">O mnie</a>
+      <a href="#faq">FAQ</a>
+    </nav>
+    <a class="nav-cta" href="#kontakt">Umów rozmowę</a>
+  </div>
+</header>
+
+<section class="hero container">
+  <div>
+    <div class="eyebrow">Wsparcie IT dla firm</div>
+    <h1>Twoja infrastruktura pod<br><em>stałą opieką</em>, nie w kolejce zgłoszeń.</h1>
+    <p class="lead">Bieżący helpdesk, audyty bezpieczeństwa i konsulting technologiczny — z jednym opiekunem, jasnym SLA i umową, która nie zmienia się co miesiąc.</p>
+    <div class="hero-ctas">
+      <a class="btn-primary" href="#kontakt">Bezpłatna rozmowa diagnostyczna</a>
+      <a class="btn-secondary" href="#modele">Zobacz modele współpracy</a>
+    </div>
+    <div class="status-row">
+      <div class="status-chip">Gwarantowane SLA</div>
+      <div class="status-chip">Monitoring 24/7</div>
+      <div class="status-chip">NDA od pierwszego audytu</div>
+    </div>
+  </div>
+
+  <svg class="hero-diagram" viewBox="0 0 300 300" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+    <line class="edge" x1="60" y1="70" x2="150" y2="150"/>
+    <line class="edge" x1="230" y1="60" x2="150" y2="150"/>
+    <line class="edge" x1="150" y1="150" x2="70" y2="230"/>
+    <line class="edge" x1="150" y1="150" x2="220" y2="230"/>
+    <line class="edge" x1="150" y1="150" x2="150" y2="260"/>
+    <line class="edge" x1="60" y1="70" x2="230" y2="60"/>
+    <circle class="node-dim" cx="60" cy="70" r="6"/>
+    <circle class="node-dim" cx="230" cy="60" r="6"/>
+    <circle class="node-dim" cx="70" cy="230" r="6"/>
+    <circle class="node-dim" cx="220" cy="230" r="6"/>
+    <circle class="node-dim" cx="150" cy="260" r="6"/>
+    <circle class="node" cx="150" cy="150" r="9"/>
+    <circle class="node pulse" cx="150" cy="150" r="9"/>
+  </svg>
+</section>
+
+<section id="uslugi" class="container">
+  <div class="eyebrow">01 — Usługi</div>
+  <h2>Co robię</h2>
+  <p class="section-intro">Konkretny zakres kompetencji — od codziennej obsługi informatycznej, przez bezpieczeństwo, po decyzje technologiczne.</p>
+
+  <div class="services-grid">
+    <div class="service-card primary">
+      <div class="service-icon">
+        <svg viewBox="0 0 24 24"><path d="M12 3a5 5 0 0 0-5 5v3H4a1 1 0 0 0-1 1v7a1 1 0 0 0 1 1h16a1 1 0 0 0 1-1v-7a1 1 0 0 0-1-1h-3V8a5 5 0 0 0-5-5Z"/><path d="M9 11V8a3 3 0 0 1 6 0v3"/></svg>
+      </div>
+      <span class="tag">Główny obszar</span>
+      <h3>Wsparcie IT / Helpdesk</h3>
+      <p>Bieżąca obsługa informatyczna firm i outsourcing IT: stacje robocze, sieć, kopie zapasowe, aktualizacje. Z gwarantowanym czasem reakcji, nie „jak znajdę chwilę".</p>
+    </div>
+
+    <div class="service-card">
+      <div class="service-icon">
+        <svg viewBox="0 0 24 24"><path d="M12 3 4 6v6c0 5 3.5 8.5 8 9 4.5-.5 8-4 8-9V6l-8-3Z"/><path d="m9.5 12 2 2 3.5-3.5"/></svg>
+      </div>
+      <h3>Cyberbezpieczeństwo</h3>
+      <p>Audyty bezpieczeństwa, testy penetracyjne i wdrażanie polityk bezpieczeństwa dopasowanych do skali firmy.</p>
+    </div>
+
+    <div class="service-card">
+      <div class="service-icon">
+        <svg viewBox="0 0 24 24"><path d="M3 12a9 9 0 1 0 18 0 9 9 0 0 0-18 0Z"/><path d="M12 8v4l3 2"/></svg>
+      </div>
+      <h3>Konsulting IT</h3>
+      <p>Doradztwo technologiczne i wsparcie w transformacji cyfrowej — wybór narzędzi i kierunku rozwoju IT bez presji sprzedażowej.</p>
+    </div>
+  </div>
+</section>
+
+<section id="modele" class="alt">
+  <div class="container">
+    <div class="eyebrow">02 — Modele współpracy</div>
+    <h2>Jak się rozliczamy</h2>
+    <p class="section-intro">Preferuję stałe partnerstwo — to ono daje przewidywalność kosztów i realny czas reakcji w razie awarii. Usługi jednorazowe traktuję jako dobry pierwszy krok.</p>
+
+    <div class="models-grid">
+      <div class="model-card featured">
+        <span class="badge">Rekomendowane</span>
+        <h3>Stała opieka informatyczna</h3>
+        <p class="desc">Miesięczny ryczałt obejmujący ustaloną pulę godzin wsparcia, bieżący monitoring infrastruktury i gwarantowany czas reakcji zapisany w SLA.</p>
+        <ul>
+          <li>Stała, przewidywalna kwota w budżecie</li>
+          <li>Jeden opiekun, znający Waszą infrastrukturę</li>
+          <li>Monitoring serwerów i sieci</li>
+          <li>Priorytetowa obsługa awarii krytycznych</li>
+        </ul>
+      </div>
+
+      <div class="model-card">
+        <h3>Usługi projektowe / Audyty</h3>
+        <p class="desc">Jednorazowa wycena dla konkretnego zadania — np. audyt bezpieczeństwa jako pierwszy krok przed podpisaniem stałej umowy.</p>
+        <ul>
+          <li>Audyt bezpieczeństwa lub infrastruktury</li>
+          <li>Wdrożenie konkretnego projektu</li>
+          <li>Wycena po wstępnej diagnozie</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="proces">
+  <div class="container">
+    <div class="eyebrow">03 — Proces współpracy</div>
+    <h2>Od pierwszego kontaktu do stałej opieki</h2>
+    <p class="section-intro">Cztery kroki, bez zaskoczeń — zanim cokolwiek podpiszemy, wiesz dokładnie, co się wydarzy.</p>
+
+    <div class="process-list">
+      <div class="process-step">
+        <div class="num">01</div>
+        <div>
+          <h3>Rozmowa i diagnoza <span class="free-tag">bezpłatnie</span></h3>
+          <p>Krótka rozmowa telefoniczna o obecnych problemach i potrzebach — bez zobowiązań.</p>
+        </div>
+      </div>
+      <div class="process-step">
+        <div class="num">02</div>
+        <div>
+          <h3>Audyt otwarcia</h3>
+          <p>Sprawdzenie obecnego stanu sieci, sprzętu i bezpieczeństwa — realny obraz sytuacji przed podjęciem decyzji.</p>
+        </div>
+      </div>
+      <div class="process-step">
+        <div class="num">03</div>
+        <div>
+          <h3>Plan działania i umowa</h3>
+          <p>Przedstawienie warunków stałej obsługi wraz z SLA oraz podpisanie umowy NDA chroniącej Wasze dane.</p>
+        </div>
+      </div>
+      <div class="process-step">
+        <div class="num">04</div>
+        <div>
+          <h3>Przejęcie opieki</h3>
+          <p>Wdrożenie poprawek wynikających z audytu i start bieżącego wsparcia zgodnie z ustalonym SLA.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="o-mnie" class="alt">
+  <div class="container">
+    <div class="eyebrow">04 — O mnie</div>
+    <h2>Kto za tym stoi</h2>
+    <p class="section-intro">Dostęp do infrastruktury i danych firmy powierzasz konkretnej osobie — nie anonimowej strukturze.</p>
+
+    <div class="about-grid">
+      <div class="about-photo"><img src="robert.png" alt="Awatar właściciela firmy Amira"></div>
+      <div class="about-bio">
+        <p><strong>UZUPEŁNIJ: X lat</strong> w utrzymaniu i zabezpieczaniu systemów IT dla firm — od jednoosobowych helpdesków po pełny outsourcing infrastruktury.</p>
+        <p>UZUPEŁNIJ: krótki, rzeczowy opis doświadczenia — branże, skala firm, z którymi współpracowałeś/aś, typowe wdrożenia.</p>
+
+        <div class="cert-list">
+          <div class="cert"><strong>Bezpośredni kontakt</strong>Zawsze ta sama osoba — bez przekazywania zgłoszenia między konsultantami.</div>
+          <div class="cert"><strong>Jasne zasady</strong>Zakres, czas reakcji i koszty ustalone w umowie, zanim zacznę pracę.</div>
+          <div class="cert"><strong>Poufność</strong>NDA podpisywane przed audytem, jeszcze zanim uzyskam dostęp do systemów.</div>
+          <div class="cert"><strong>UZUPEŁNIJ</strong>miejsce na kolejny konkretny argument, np. referencje od klientów.</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="faq">
+  <div class="container">
+    <div class="eyebrow">05 — FAQ</div>
+    <h2>Szybkie odpowiedzi</h2>
+    <p class="section-intro">To, o co zwykle pytają firmy przed pierwszym kontaktem.</p>
+
+    <div class="faq-list">
+      <details open>
+        <summary>Jak szybko reagujesz w przypadku awarii krytycznej?</summary>
+        <p>Czas reakcji jest zapisany w umowie SLA i zależy od wybranego pakietu — awarie krytyczne mają priorytet i UZUPEŁNIJ (np. „gwarantowany czas reakcji do 2 godzin roboczych").</p>
+      </details>
+      <details>
+        <summary>Czy działasz tylko zdalnie, czy przyjeżdżasz do biura?</summary>
+        <p>UZUPEŁNIJ: opisz zasięg działania — np. większość spraw rozwiązuję zdalnie, a na miejscu pojawiam się przy wdrożeniach i audytach, w promieniu UZUPEŁNIJ km od [miasto].</p>
+      </details>
+      <details>
+        <summary>Czy wystawiasz faktury VAT?</summary>
+        <p>UZUPEŁNIJ: tak / nie — potwierdź status działalności i formę rozliczenia z klientami biznesowymi.</p>
+      </details>
+      <details>
+        <summary>Czy podpisujesz umowę o poufności (NDA)?</summary>
+        <p>Tak — NDA podpisywane jest jeszcze przed audytem otwarcia, zanim uzyskam dostęp do jakichkolwiek danych czy systemów.</p>
+      </details>
+    </div>
+  </div>
+</section>
+
+<section id="kontakt" class="alt">
+  <div class="container">
+    <div class="eyebrow">06 — Kontakt</div>
+    <h2>Zacznijmy od rozmowy</h2>
+    <p class="section-intro">Krok pierwszy z procesu opisanego wyżej — bezpłatna rozmowa diagnostyczna, bez zobowiązań.</p>
+
+    <div class="contact-grid">
+      <div class="contact-info">
+        <dl>
+          <div>
+            <dt>Firma</dt>
+            <dd>Amira</dd>
+          </div>
+          <div>
+            <dt>Strona www</dt>
+            <dd><a href="https://www.amira.pro">www.amira.pro</a></dd>
+          </div>
+          <div>
+            <dt>NIP</dt>
+            <dd>UZUPEŁNIJ</dd>
+          </div>
+          <div>
+            <dt>Adres</dt>
+            <dd>UZUPEŁNIJ</dd>
+          </div>
+          <div>
+            <dt>Telefon</dt>
+            <dd><a href="tel:+48UZUPEŁNIJ">+48 UZUPEŁNIJ</a></dd>
+          </div>
+          <div>
+            <dt>E-mail</dt>
+            <dd><a href="mailto:kontakt@UZUPEŁNIJ.pl">kontakt@UZUPEŁNIJ.pl</a></dd>
+          </div>
+        </dl>
+      </div>
+
+      <form action="#" method="POST">
+        <!-- UZUPEŁNIJ: podłącz action do usługi typu Formspree / własnego endpointu -->
+        <div class="form-row">
+          <div>
+            <label for="name">Imię i nazwisko</label>
+            <input id="name" name="name" type="text" required>
+          </div>
+          <div>
+            <label for="company">Firma</label>
+            <input id="company" name="company" type="text">
+          </div>
+        </div>
+        <div class="form-row">
+          <div>
+            <label for="email">E-mail</label>
+            <input id="email" name="email" type="email" required>
+          </div>
+          <div>
+            <label for="phone">Telefon</label>
+            <input id="phone" name="phone" type="tel">
+          </div>
+        </div>
+        <div>
+          <label for="message">Wiadomość</label>
+          <textarea id="message" name="message" placeholder="Krótko opisz swoją sytuację lub problem" required></textarea>
+        </div>
+        <button class="submit" type="submit">Wyślij zapytanie</button>
+        <p class="form-note">Odpowiadam zwykle w ciągu jednego dnia roboczego.</p>
+      </form>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="container">
+    <div style="font-family:var(--mono); font-size:12px; letter-spacing:.03em; color:var(--ink-soft); margin-bottom:8px;">amira. think about IT</div>
+    © <span id="year"></span> Amira. Wszystkie prawa zastrzeżone.
+  </div>
+</footer>
+
+<script>
+  document.getElementById('year').textContent = new Date().getFullYear();
+
+  // Dźwięk startowy — przeglądarki blokują dźwięk z autoplay bez wcześniejszej
+  // interakcji użytkownika, więc próbujemy odtworzyć od razu, a jeśli się nie uda,
+  // odtwarzamy przy pierwszym kliknięciu/dotknięciu/klawiszu na stronie.
+  (function(){
+    const sound = document.getElementById('start-sound');
+    if(!sound) return;
+
+    function showPrompt(){
+      const btn = document.createElement('button');
+      btn.textContent = '🔊 Włącz dźwięk startowy';
+      btn.setAttribute('aria-label', 'Odtwórz dźwięk startowy strony');
+      Object.assign(btn.style, {
+        position:'fixed', right:'20px', bottom:'20px', zIndex:9999,
+        background:'var(--ink)', color:'#fff', border:'none',
+        borderRadius:'6px', padding:'10px 16px', fontFamily:'var(--mono)',
+        fontSize:'13px', cursor:'pointer', boxShadow:'0 8px 20px -8px rgba(0,0,0,.4)'
+      });
+      btn.addEventListener('click', () => {
+        sound.currentTime = 0;
+        sound.play().catch(() => {});
+        btn.remove();
+      });
+      document.body.appendChild(btn);
+    }
+
+    const tryPlay = () => sound.play().then(() => true).catch(() => false);
+
+    tryPlay().then(ok => {
+      if(!ok) showPrompt();
+    });
+  })();
+
+  // Animacja trójkąta z kropek w hero (bazująca na dostarczonym pliku, przekolorowana pod jasny motyw marki)
+  (function(){
+    const canvas = document.getElementById('amp-canvas');
+    if(!canvas) return;
+    const ctx = canvas.getContext('2d');
+    const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+    const rows = 16;
+    const spacingX = 18;
+    const spacingY = spacingX * Math.sqrt(3)/2;
+    const originX = 190;
+    const originY = 73;
+
+    // Paleta marki: odcienie zieleni + bursztynowy akcent na "rozbłyski"
+    const colors = ['#0F6B52','#1E4B43','#3E8B71','#5FA98C','#296257','#C98A2E'];
+    const dimColor = '#B9C4BC';
+    const midColor = '#7FA894';
+
+    const dots = [];
+    for(let r=0;r<rows;r++){
+      const count = r+1;
+      const rowWidth = (count-1)*spacingX;
+      for(let c=0;c<count;c++){
+        dots.push({
+          x: originX - rowWidth/2 + c*spacingX,
+          y: originY + r*spacingY,
+          row: r,
+          noise: Math.random()*0.35 - 0.175,
+          color: colors[Math.floor(Math.random()*colors.length)],
+          colorSeed: Math.random(),
+          sparkleUntil: 0,
+          sparkleLevel: 0
+        });
+      }
+    }
+
+    function drawGlyph(d, level, wobble){
+      if(level < 0.25){
+        ctx.beginPath();
+        ctx.arc(d.x, d.y, 1.3, 0, Math.PI*2);
+        ctx.fillStyle = dimColor;
+        ctx.fill();
+      } else if(level < 0.5){
+        ctx.fillStyle = dimColor;
+        ctx.beginPath();
+        ctx.arc(d.x, d.y-2.5, 1.3, 0, Math.PI*2);
+        ctx.fill();
+        ctx.beginPath();
+        ctx.arc(d.x, d.y+2.5, 1.3, 0, Math.PI*2);
+        ctx.fill();
+      } else if(level < 0.75){
+        ctx.beginPath();
+        ctx.arc(d.x, d.y, 3.2 + wobble*0.3, 0, Math.PI*2);
+        ctx.strokeStyle = midColor;
+        ctx.lineWidth = 1;
+        ctx.stroke();
+      } else if(level < 0.92){
+        ctx.beginPath();
+        ctx.arc(d.x, d.y, 4.6 + wobble*0.5, 0, Math.PI*2);
+        ctx.fillStyle = d.color;
+        ctx.fill();
+      } else {
+        ctx.font = '14px "SF Mono", Consolas, monospace';
+        ctx.textAlign = 'center';
+        ctx.textBaseline = 'middle';
+        ctx.fillStyle = d.color;
+        ctx.fillText('*', d.x, d.y + 1);
+      }
+    }
+
+    let t = 0;
+    const waveSpeed = 0.0012;
+    const waveLength = 3.2;
+
+    function frame(){
+      t += 1;
+      ctx.clearRect(0,0,canvas.width,canvas.height);
+
+      for(const d of dots){
+        const wavePos = d.row / waveLength - t*waveSpeed;
+        const raw = Math.sin(wavePos * Math.PI * 2);
+        let level = (raw + 1) / 2 + d.noise;
+
+        if(t > d.sparkleUntil && Math.random() < 0.00008){
+          d.sparkleUntil = t + 60 + Math.random()*60;
+          d.sparkleLevel = 0.75 + Math.random()*0.25;
+        }
+        if(t < d.sparkleUntil){
+          level = Math.max(level, d.sparkleLevel);
+        }
+        level = Math.min(Math.max(level, 0), 1);
+
+        const wobble = Math.sin(t*0.003 + d.colorSeed*10);
+
+        if(level > 0.7){
+          const idx = Math.floor((d.colorSeed*4 + t*0.0005)) % colors.length;
+          d.color = colors[(idx+colors.length)%colors.length];
+        }
+
+        drawGlyph(d, level, wobble);
+      }
+
+      if(!reduceMotion) requestAnimationFrame(frame);
+    }
+    frame();
+  })();
+
+  // Pasek postępu przewijania strony
+  const progressBar = document.getElementById('scrollProgress');
+  window.addEventListener('scroll', () => {
+    const h = document.documentElement;
+    const scrolled = (h.scrollTop) / (h.scrollHeight - h.clientHeight) * 100;
+    progressBar.style.width = scrolled + '%';
+  }, { passive:true });
+
+  // Subtelne pojawianie się sekcji przy przewijaniu, z lekkim przesunięciem w siatkach
+  const revealTargets = document.querySelectorAll('section .container > *');
+  revealTargets.forEach(el => el.classList.add('reveal'));
+
+  const staggerParents = document.querySelectorAll('.services-grid, .models-grid, .cert-list, .process-list');
+  staggerParents.forEach(parent => {
+    Array.from(parent.children).forEach((child, i) => {
+      child.classList.add('reveal');
+      child.style.transitionDelay = (i * 90) + 'ms';
+    });
+  });
+
+  const io = new IntersectionObserver((entries) => {
+    entries.forEach(entry => {
+      if (entry.isIntersecting){
+        entry.target.classList.add('is-visible');
+        io.unobserve(entry.target);
+      }
+    });
+  }, { threshold: 0.12 });
+  revealTargets.forEach(el => io.observe(el));
+  staggerParents.forEach(parent => {
+    Array.from(parent.children).forEach(child => io.observe(child));
+  });
+</script>
+
+</body>
+</html>
